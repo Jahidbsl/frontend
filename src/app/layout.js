@@ -1,8 +1,8 @@
 import "./globals.css";
 import { siteUrl } from "./site";
 
-const title = "Sahazadi | Logo, Brand Identity & Vector Designer";
-const description = "Logo design, brand identity, T-shirt graphics, image to vector conversion and vector cleanup in Adobe Illustrator.";
+const title = "Graphic Designer in Bangladesh | Logo & Vector - Sahazadi";
+const description = "Graphic designer for logo design, brand identity, T-shirt design, image to vector and Illustrator file cleanup. Clean, print-ready files, delivered on time.";
 
 export const metadata = {
   metadataBase: new URL(siteUrl),
