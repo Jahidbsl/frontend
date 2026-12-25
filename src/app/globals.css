@@ -94,3 +94,9 @@ a, button, summary {
   .nav nav { display:none; position:absolute; top:100%; left:0; right:0; flex-direction:column; padding:1.5rem; background:var(--bg); }
   .nav nav.open { display:flex; }
 }
+/* sob button er ek-i hover */
+.btn { --shade:#003ca8; box-shadow:0 5px 0 var(--shade) !important; transition:transform .15s, box-shadow .15s; }
+.btn:hover { transform:translateY(2px); box-shadow:0 3px 0 var(--shade) !important; }
+.btn.ghost { --shade:var(--text); }
+.btn.red, .btn[href*="youtube.com"] { --shade:#9c2814; }
+.btn.green, .btn[href*="wa.me"] { --shade:#0b5c30; }

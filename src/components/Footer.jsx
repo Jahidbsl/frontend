@@ -7,6 +7,7 @@ const social = [
   ["Dribbble", "https://www.dribbble.com/sahazadidesigns"],
   ["LinkedIn", "https://www.linkedin.com/in/sahazadidesigns"],
   ["Reddit", "https://www.reddit.com/u/sahazadidesigns"],
+  ["YouTube", "https://www.youtube.com/@sahazadidesigns"],
 ];
 async function Year() {
   "use cache";

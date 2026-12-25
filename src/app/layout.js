@@ -11,6 +11,7 @@ export const metadata = {
   alternates: { canonical: "/" },
   openGraph: { title, description, url: "/", siteName: "Sahazadi Designs", type: "website" },
   twitter: { card: "summary_large_image", title, description },
+  verification: { google: "4M-Xall_f3tTcfGz_i3lqiihhHBks8szXEuoFWA7eZA" },
 };
 
 const schema = {
@@ -30,6 +31,7 @@ const schema = {
     "https://www.dribbble.com/sahazadidesigns",
     "https://www.linkedin.com/in/sahazadidesigns",
     "https://www.reddit.com/u/sahazadidesigns",
+    "https://www.youtube.com/@sahazadidesigns",
   ],
 };
 

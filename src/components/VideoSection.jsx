@@ -26,7 +26,24 @@ export default function VideoSection() {
             ))}
           </ol>
 
-          <a href="#contact" className="btn mt-8">Start a project</a>
+          <p className="mt-8 font-semibold">For more videos, visit my YouTube channel.</p>
+<div className="mt-4 flex flex-wrap gap-4">
+  <a href="#contact" className="btn">Start a project</a>
+  <a
+    href="https://www.youtube.com/@sahazadidesigns"
+    target="_blank"
+    rel="noreferrer"
+    className="btn inline-flex items-center gap-2"
+    style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "#D9381E", borderColor: "#D9381E", boxShadow: "0 5px 0 #9c2814" }}
+  >
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M8 5v14l11-7z" />
+    </svg>
+    Watch on YouTube
+  </a>
+</div>
+          
+          
         </div>
 
         <div className="w-full overflow-hidden rounded-2xl border-2 border-[#141413] bg-[#141413] shadow-[12px_12px_0_#0057FF] lg:w-[55%] lg:shrink-0">
