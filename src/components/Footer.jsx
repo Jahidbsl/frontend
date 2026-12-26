@@ -1,6 +1,6 @@
 const social = [
   ["Behance", "https://www.behance.net/suraeasahazad"],
-  ["Fiverr", "https://www.fiverr.com/s/qbj13Kl"],
+  ["Fiverr", "https://www.fiverr.com/kaziaklima"],
   ["Instagram", "https://www.instagram.com/sahazadidesigns"],
   ["Facebook", "https://www.facebook.com/sahazadi.graphicdesigner"],
   ["Pinterest", "https://www.pinterest.com/sahazadidesigns"],

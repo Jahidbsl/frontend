@@ -24,7 +24,7 @@ const schema = {
   image: `${siteUrl}/sahazadi.png`,
   sameAs: [
     "https://www.behance.net/suraeasahazad",
-    "https://www.fiverr.com/s/qbj13Kl",
+    "https://www.fiverr.com/kaziaklima",
     "https://www.instagram.com/sahazadidesigns",
     "https://www.facebook.com/sahazadi.graphicdesigner",
     "https://www.pinterest.com/sahazadidesigns",

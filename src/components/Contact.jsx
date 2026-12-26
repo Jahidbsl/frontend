@@ -3,7 +3,7 @@ import { useState } from "react";
 
 const PHONE = "8801755796021";
 const EMAIL = "suraeaeasminsahazadibsl@gmail.com";
-const FIVERR = "https://www.fiverr.com/s/qbj13Kl";
+const FIVERR = "https://www.fiverr.com/kaziaklima";
 
 const whatsappLink = (text) => `https://wa.me/${PHONE}?text=${encodeURIComponent(text)}`;
 const emailLink = (text) =>

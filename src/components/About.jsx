@@ -64,6 +64,18 @@ export default function About() {
           ))}
         </ul>
       </div>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Person",
+            name: "Sahazadi",
+            jobTitle: "Graphic Designer",
+            sameAs: ["https://www.fiverr.com/kaziaklima"],
+          }),
+        }}
+      />
     </section>
   );
 }
