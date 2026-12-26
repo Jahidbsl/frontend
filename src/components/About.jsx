@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+
 const tools = [
   ["Adobe Illustrator", "Vector craft, cleanup and typography"],
   ["Adobe Photoshop", "Mockups, prepress checks and color proofing"],
@@ -20,22 +22,29 @@ export default function About() {
   };
 
   return (
-<section id="about" className="section split" style={{ paddingTop: "1rem", }}>
-  <div
+    <section id="about" className="section split" style={{ paddingTop: "1rem", }}>
+      <div
         onPointerMove={tilt}
         onPointerLeave={reset}
         className="w-full max-w-[420px] justify-self-center pb-4 perspective-[1000px]"
       >
         <div className="relative aspect-square transform-3d transition-transform duration-200 [transform:rotateX(var(--rx,4deg))_rotateY(var(--ry,-10deg))] motion-reduce:[transform:none]">
           <div className="absolute inset-x-0 bottom-0 top-[8%] rounded-xl bg-[#0057FF] shadow-[18px_18px_0_#141413]" />
-          <img
+          <Image
             src="/sahazadi.png"
-            alt="Sahazadi, brand identity and vector designer"
-            className="absolute inset-0 h-full w-full rounded-b-xl object-contain translate-z-[45px] scale-[.96]"
+            alt="Sahazadi, graphic designer specializing in logo, brand identity and vector design"
+            fill
+            sizes="(max-width: 768px) 90vw, 500px"
+            className="rounded-b-xl object-contain translate-z-[45px] scale-[.96]"
           />
-          <span className="absolute -bottom-3.5 -left-2.5 rounded-md border-2 border-[#141413] bg-[#F9F9F8] px-4 py-2 font-semibold translate-z-[90px]">
-            Sahazadi, vector designer
-          </span>
+          <a
+            href="https://www.fiverr.com/s/qbjKk3d"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="absolute -bottom-3.5 -left-2.5 rounded-md border-2 border-[#141413] bg-[#F9F9F8] px-4 py-2 font-semibold translate-z-[90px]"
+          >
+            Sahazadi, Graphic Designer
+          </a>
         </div>
       </div>
 
