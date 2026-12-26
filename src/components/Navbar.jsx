@@ -40,7 +40,7 @@ export default function Navbar() {
           {links.map(([label, href]) => (
             <a key={href} href={href} onClick={() => setOpen(false)}>{label}</a>
           ))}
-          <a className="btn" href="https://www.fiverr.com/s/qbj13Kl" target="_blank" rel="noreferrer">Hire me</a>
+          <a className="btn" href="https://www.fiverr.com/kaziaklima" target="_blank" rel="noreferrer">Hire me</a>
         </nav>
 
         <button type="button" onClick={toggle} aria-label={dark ? "Switch to light mode" : "Switch to dark mode"} className="cursor-pointer border-0 bg-transparent p-1 text-xl transition hover:scale-125">
