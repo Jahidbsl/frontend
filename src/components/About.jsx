@@ -38,7 +38,7 @@ export default function About() {
             className="rounded-b-xl object-contain translate-z-[45px] scale-[.96]"
           />
           <a
-            href="https://www.fiverr.com/s/qbjKk3d"
+            href="https://www.fiverr.com/kaziaklima"
             target="_blank"
             rel="noopener noreferrer"
             className="absolute -bottom-3.5 -left-2.5 rounded-md border-2 border-[#141413] bg-[#F9F9F8] px-4 py-2 font-semibold translate-z-[90px]"
