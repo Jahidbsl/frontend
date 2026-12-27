@@ -1,8 +1,22 @@
 "use client";
 import { useRef } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+
+const titles = {
+  about: "About",
+  services: "Services",
+  mocup: "Mockups",
+  video: "Video",
+  process: "Process",
+  whyme: "Why me",
+  faq: "FAQ",
+  contact: "Contact",
+};
 
 export default function Banner() {
   const stage = useRef(null);
+  const pathname = usePathname();
 
   const tilt = (e) => {
     const r = e.currentTarget.getBoundingClientRect();
@@ -12,13 +26,24 @@ export default function Banner() {
   };
   const reset = () => (stage.current.style.transform = "");
 
+  // short banner on every page except home
+  if (pathname !== "/") {
+    const title = titles[pathname?.split("/")[1]] ?? "Sahazadi Designs";
+    return (
+      <div className="px-[6vw] pb-6 pt-24">
+        <p className="font-['Bricolage_Grotesque'] text-3xl font-extrabold">{title}</p>
+        <Link href="/" className="underline">Back to home</Link>
+      </div>
+    );
+  }
+
   return (
     <section id="top" className="banner">
       <div>
         <h1>Rough artwork in. Clean vectors out.</h1>
         <p>I’m Sahazadi, a brand identity, logo and vector designer. I build and rebuild artwork that stays sharp on a business card or a billboard.</p>
         <div className="actions">
-          <a className="btn" href="#contact">Start a project</a>
+          <Link className="btn" href="/contact">Start a project</Link>
           <a className="btn ghost" href="https://www.behance.net/suraeasahazad" target="_blank" rel="noreferrer">View my work</a>
         </div>
       </div>

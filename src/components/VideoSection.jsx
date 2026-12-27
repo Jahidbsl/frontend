@@ -53,7 +53,7 @@ export default function VideoSection() {
             poster="/video/poster.jpg"
             controls
             playsInline
-            preload="metadata"
+            preload="none"
           />
         </div>
       </div>

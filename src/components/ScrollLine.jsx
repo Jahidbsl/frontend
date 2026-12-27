@@ -9,30 +9,35 @@ export default function ScrollLine({ children }) {
   const head = useRef(null);
 
   useEffect(() => {
+    let points = [];
     let len = 0;
+    let frame = 0;
+    let shown = -1;
 
     const move = () => {
+      frame = 0;
+      if (!points.length) return;
       const target = window.innerHeight * 0.7 - box.current.getBoundingClientRect().top;
-      let lo = 0, hi = len;
-      for (let i = 0; i < 20; i++) {
-        const mid = (lo + hi) / 2;
-        if (line.current.getPointAtLength(mid).y < target) lo = mid;
-        else hi = mid;
+      let lo = 0, hi = points.length - 1;
+      while (lo < hi) {
+        const mid = (lo + hi + 1) >> 1;
+        if (points[mid].y <= target) lo = mid;
+        else hi = mid - 1;
       }
-      for (const p of [line.current, glow.current]) {
-        p.style.strokeDasharray = `${len} ${len}`;
-        p.style.strokeDashoffset = len - lo;
-      }
-      const pt = line.current.getPointAtLength(lo);
+      if (lo === shown) return;
+      shown = lo;
+      const pt = points[lo];
+      for (const p of [line.current, glow.current]) p.style.strokeDashoffset = len - pt.at;
       head.current.setAttribute("transform", `translate(${pt.x} ${pt.y})`);
+    };
+
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(move);
     };
 
     const build = () => {
       const w = box.current.clientWidth;
       const h = box.current.clientHeight;
-      const buttons = box.current.querySelector(".actions");
-      const top = box.current.querySelector("#about").offsetTop;
-
       const steps = Math.max(3, Math.round(h / 420));
       const s = h / steps;
       let x = w * 0.5;
@@ -46,20 +51,36 @@ export default function ScrollLine({ children }) {
       line.current.setAttribute("d", d);
       glow.current.setAttribute("d", d);
       len = line.current.getTotalLength();
+      for (const p of [line.current, glow.current]) p.style.strokeDasharray = `${len} ${len}`;
+
+      // measure the path once, then only look values up while scrolling
+      const count = Math.ceil(len / 12);
+      points = Array.from({ length: count + 1 }, (_, i) => {
+        const at = (len * i) / count;
+        const p = line.current.getPointAtLength(at);
+        return { at, x: p.x, y: p.y };
+      });
+      shown = -1;
       move();
     };
 
-    const watch = new ResizeObserver(build);
+    let timer;
+    const watch = new ResizeObserver(() => {
+      clearTimeout(timer);
+      timer = setTimeout(build, 200);
+    });
     watch.observe(box.current);
-    window.addEventListener("scroll", move, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
+      clearTimeout(timer);
+      cancelAnimationFrame(frame);
       watch.disconnect();
-      window.removeEventListener("scroll", move);
+      window.removeEventListener("scroll", onScroll);
     };
   }, []);
 
   return (
-    <main ref={box} style={{ position: "relative", isolation: "isolate" }}>
+    <div ref={box} style={{ position: "relative", isolation: "isolate" }}>
       <style>{`
   #services { background: transparent; }
   #services h2 { font-weight: 800; }
@@ -88,6 +109,6 @@ export default function ScrollLine({ children }) {
         </g>
       </svg>
       {children}
-    </main>
+    </div>
   );
 }

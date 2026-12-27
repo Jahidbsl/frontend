@@ -1,19 +1,42 @@
 "use client";
 import { useEffect, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 const links = [
-  ["About", "#about"],
-  ["Services", "#services"],
-  ["Video", "#video"],
-  ["Process", "#process"],
-  ["Why me", "#why"],
-  ["FAQ", "#faq"],
-  ["Contact", "#contact"],
+  ["About", "/about"],
+  
+  ["Mockups", "/mocup"],
+  ["Video", "/video"],
+  
+  ["Contact", "/contact"],
 ];
+
+function NavLinks({ pathname, onClick }) {
+  return links.map(([label, href]) => {
+    const active = pathname === href || pathname?.startsWith(`${href}/`);
+    return (
+      <Link
+        key={href}
+        href={href}
+        onClick={onClick}
+        aria-current={active ? "page" : undefined}
+        style={
+          active
+            ? { color: "#0057FF", fontWeight: 700, borderBottom: "3px solid #0057FF", paddingBottom: 4 }
+            : undefined
+        }
+      >
+        {label}
+      </Link>
+    );
+  });
+}
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [dark, setDark] = useState(false);
+  const pathname = usePathname();
 
   const apply = (value) => {
     setDark(value);
@@ -33,13 +56,11 @@ export default function Navbar() {
 
   return (
     <header className="nav">
-      <a href="#top" className="logo">sahazadi<span>designs</span></a>
+      <Link href="/" className="logo">sahazadi<span>designs</span></Link>
 
       <div className="flex items-center gap-3">
         <nav className={open ? "open" : ""}>
-          {links.map(([label, href]) => (
-            <a key={href} href={href} onClick={() => setOpen(false)}>{label}</a>
-          ))}
+          <NavLinks pathname={pathname} onClick={() => setOpen(false)} />
           <a className="btn" href="https://www.fiverr.com/kaziaklima" target="_blank" rel="noreferrer">Hire me</a>
         </nav>
 
