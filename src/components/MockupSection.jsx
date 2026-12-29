@@ -20,7 +20,7 @@ const designs = [
   {
     name: "Keep Climbing",
     art: "/work/mocup-logo/Keepclaimbing.png",
-    center: "/work/Mockup/keepclimbing.png",
+    center: "/work/Mockup/Keepclimbing.png",
   },
   {
     name: "Avenza",
