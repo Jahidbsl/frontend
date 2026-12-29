@@ -57,6 +57,54 @@ footer p { color:#fff; } footer div { display:flex; flex-wrap:wrap; gap:1.5rem; 
 @media (max-width:1000px) { .grid { grid-template-columns:1fr 1fr; } }
 @media (max-width:760px) {
   .banner,.split { grid-template-columns:1fr; gap:2.5rem; }
+  @media (max-width: 768px) {
+  .banner {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 2rem 7vw;
+    gap: 1.5rem;
+    overflow: hidden;
+  }
+
+  .banner > div {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .banner .scene {
+    order: -1;
+    min-height: 300px !important;
+    width: 100%;
+  }
+
+  .banner .stage {
+    width: min(300px, 75vw) !important;
+    margin: 0 auto;
+  }
+
+  .banner h1 {
+    font-size: clamp(2rem, 8vw, 2.7rem);
+    line-height: 1.12;
+    overflow-wrap: break-word;
+  }
+
+  .banner p {
+    font-size: 1rem;
+    line-height: 1.7;
+    margin: 1rem 0 1.5rem;
+  }
+
+  .banner .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+}
+  
   .menu { display:block; background:none; border:1px solid var(--text); border-radius:6px; padding:.4rem .9rem; font:inherit; }
   .nav nav { display:none; position:absolute; top:100%; left:0; right:0; flex-direction:column; padding:1.5rem; background:var(--bg); border-bottom:1px solid var(--surface); }
   .nav nav.open { display:flex; }
