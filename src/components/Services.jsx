@@ -1,9 +1,9 @@
 import Image from "next/image";
 
 const services = [
-  { title: "Logo and brand identity", text: "Minimal marks, brand guidelines and visual systems.", image: "/work/logo.jpg" },
-  { title: "Vector cleanup and redraw", text: "Low-res, rough or AI-generated art redrawn as clean vectors.", image: "/work/vector.jpg" },
-  { title: "T-shirt and apparel graphics", text: "Print-ready typography, illustrations and separations.", image: "/work/tshirt.jpg" },
+  { title: "Logo and brand identity", text: "Minimal marks, brand guidelines and visual systems.", image: "/work/logo-meltrova.jpg" },
+  { title: "Vector cleanup and redraw", text: "Low-res, rough or AI-generated art redrawn as clean vectors.", image: "/work/vector-meltrova.jpg" },
+  { title: "T-shirt and apparel graphics", text: "Print-ready typography, illustrations and separations.", image: "/work/tshirt.png" },
   { title: "Production and web files", text: "AI, EPS, SVG, PDF and high-resolution PNG.", image: "/work/files.jpg" },
 ];
 
@@ -24,7 +24,7 @@ function ServiceCard({ title, text, image }) {
           </div>
         </div>
 
-        <div className="absolute inset-0 flex flex-col items-start justify-end gap-5 rounded-lg bg-[#141413] p-6 rotate-y-180 backface-hidden">
+        <div className="absolute inset-0 flex flex-col items-start justify-end gap-5 rounded-lg border-2 border-[#0057FF] bg-[#22221f] p-6 shadow-[8px_8px_0_#0057FF] rotate-y-180 backface-hidden">
           <p className="font-['DM_Sans'] text-lg text-white!">{text}</p>
           <a href="#contact" className="rounded-md bg-[#0057FF] px-4 py-2 font-semibold text-white!">
             Start a project
