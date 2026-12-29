@@ -50,12 +50,30 @@ export default function BeforeAfterSlider() {
       setHover(false);
     }, 3000);
   };
+  const moveLeft = () => {
+  const next = Math.max(0, position - 5);
+  current.current = next;
+  setPosition(next);
+  setHeld(true);
+  clearTimeout(resume.current);
+  resume.current = setTimeout(() => setHeld(false), 3000);
+};
+
+const moveRight = () => {
+  const next = Math.min(100, position + 5);
+  current.current = next;
+  setPosition(next);
+  setHeld(true);
+  clearTimeout(resume.current);
+  resume.current = setTimeout(() => setHeld(false), 3000);
+};
 
   const [name, before, after] = slides[index];
   const sizes = "(max-width: 900px) 90vw, 800px";
 
   return (
     <section className="w-full px-[6vw] py-16">
+      
       <h2 className="py-4 text-center font-extrabold!">Before and after</h2>
 
       <div
@@ -78,7 +96,23 @@ export default function BeforeAfterSlider() {
             ↔
           </span>
         </div>
+{/* Previous Slide */}
+<button
+  onClick={() => setIndex((i) => (i - 1 + slides.length) % slides.length)}
+  aria-label="Previous image"
+  className="absolute left-4 top-1/2 z-30 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-2xl text-black shadow-lg transition hover:bg-[#0057FF] hover:text-white"
+>
+  ←
+</button>
 
+{/* Next Slide */}
+<button
+  onClick={() => setIndex((i) => (i + 1) % slides.length)}
+  aria-label="Next image"
+  className="absolute right-4 top-1/2 z-30 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-2xl text-black shadow-lg transition hover:bg-[#0057FF] hover:text-white"
+>
+  →
+</button>
         <input
           type="range"
           min="0"
@@ -89,6 +123,7 @@ export default function BeforeAfterSlider() {
           aria-label="Compare before and after artwork"
           className="absolute inset-0 h-full w-full cursor-ew-resize opacity-0"
         />
+        
       </div>
 
       <p className="mx-auto mt-3 text-center text-sm">{name}: drag the slider to compare.</p>
