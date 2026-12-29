@@ -154,7 +154,7 @@ export default function MockupSection() {
             onPointerLeave={() => {
               hovered.current = false;
             }}
-            className="absolute left-0 top-0 h-24 w-24 cursor-pointer overflow-hidden rounded-xl border border-white/20 bg-neutral-900 shadow-xl will-change-transform transition-shadow hover:shadow-2xl sm:h-28 sm:w-28 md:h-32 md:w-32"
+            className="absolute left-0 top-0 h-24 w-24 cursor-pointer overflow-hidden rounded-xl border border-white/20 bg-red-900/60 shadow-xl will-change-transform transition-shadow hover:shadow-2xl sm:h-28 sm:w-28 md:h-32 md:w-32"
           >
             <Image
               src={d.art}
