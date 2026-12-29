@@ -125,7 +125,7 @@ const schema = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className="dark" suppressHydrationWarning>
       <body className="flex min-h-screen flex-col">
         <Navbar />
         <div className="flex-1">

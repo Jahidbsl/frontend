@@ -2,13 +2,15 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { RiSunFoggyFill } from "react-icons/ri";
+import { RiMoonFoggyFill } from "react-icons/ri";
 
 const links = [
   ["About", "/about"],
-  
+
   ["Mockups", "/mocup"],
   ["Video", "/video"],
-  
+
   ["Contact", "/contact"],
 ];
 
@@ -45,13 +47,13 @@ export default function Navbar() {
 
   useEffect(() => {
     let saved = null;
-    try { saved = localStorage.getItem("theme"); } catch {}
+    try { saved = localStorage.getItem("theme"); } catch { }
     apply(saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches);
   }, []);
 
   const toggle = () => {
     apply(!dark);
-    try { localStorage.setItem("theme", dark ? "light" : "dark"); } catch {}
+    try { localStorage.setItem("theme", dark ? "light" : "dark"); } catch { }
   };
 
   return (
@@ -64,8 +66,15 @@ export default function Navbar() {
           <a className="btn" href="https://www.fiverr.com/kaziaklima" target="_blank" rel="noreferrer">Hire me</a>
         </nav>
 
-        <button type="button" onClick={toggle} aria-label={dark ? "Switch to light mode" : "Switch to dark mode"} className="cursor-pointer border-0 bg-transparent p-1 text-xl transition hover:scale-125">
-          {dark ? "☀️" : "🌙"}
+        <button
+          type="button"
+          onClick={toggle}
+          aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
+          className="cursor-pointer border-0 bg-transparent p-1 text-xl transition hover:scale-125"
+        >
+          {dark ? <RiSunFoggyFill size={30} />
+            : <RiMoonFoggyFill size={30} />
+}
         </button>
 
         <button type="button" className="menu" aria-expanded={open} onClick={() => setOpen(!open)}>
