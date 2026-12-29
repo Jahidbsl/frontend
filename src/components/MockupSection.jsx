@@ -126,7 +126,7 @@ export default function MockupSection() {
           <Image
             key={activeImage}
             src={activeImage}
-            alt="Selected design mockup"
+            alt="Minimalist brand identity logo design and mockup by Sahazadi"
             fill
             priority
             sizes="(min-width: 1024px) 850px, 85vw"
