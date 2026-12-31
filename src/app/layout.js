@@ -4,14 +4,17 @@ import { siteUrl } from "./site";
 import Footer from "@/components/Footer";
 import Banner from "@/components/Banner";
 import ScrollLine from "@/components/ScrollLine";
+import { socialLinks } from "./social-links";
 
 const title = "Graphic Designer in Bangladesh | Logo & Branding - Sahazadi";
-const description = "Suraea Easmin Sahazadi is a graphic designer in Bangladesh specializing in logo design, brand identity, T-shirt design, vector illustration, packaging and print design. Explore my portfolio and hire me on Fiverr.";
+const description =
+  "Graphic designer in Bangladesh for logos, branding, image to vector, T-shirt and packaging design. View Sahazadi's portfolio and hire on Fiverr.";
+const image = { url: "/sahazadi.png", alt: "Suraea Easmin Sahazadi, graphic designer" };
 
 
 export const metadata = {
   metadataBase: new URL(siteUrl),
-  title,
+  title: { default: title, template: "%s - Sahazadi" },
   description,
 
   keywords: [
@@ -97,29 +100,42 @@ export const metadata = {
   ],
 
   alternates: { canonical: "/" },
-  openGraph: { title, description, url: "/", siteName: "Sahazadi Designs", type: "website" },
-  twitter: { card: "summary_large_image", title, description },
+  openGraph: {
+    title,
+    description,
+    siteName: "Sahazadi Designs",
+    locale: "en_US",
+    type: "website",
+    images: [image],
+  },
+  twitter: { card: "summary_large_image", title, description, images: [image] },
   verification: { google: "4M-Xall_f3tTcfGz_i3lqiihhHBks8szXEuoFWA7eZA" },
 };
 
+const personId = `${siteUrl}/#person`;
+
 const schema = {
   "@context": "https://schema.org",
-  "@type": "Person",
-  name: "Suraea Easmin Sahazadi",
-  alternateName: "sahazadidesigns",
-  jobTitle: "Brand Identity, Logo and Vector Designer",
-  url: siteUrl,
-  image: `${siteUrl}/sahazadi.png`,
-  sameAs: [
-    "https://www.behance.net/suraeasahazad",
-    "https://www.fiverr.com/kaziaklima",
-    "https://www.instagram.com/sahazadidesigns",
-    "https://www.facebook.com/sahazadi.graphicdesigner",
-    "https://www.pinterest.com/sahazadidesigns",
-    "https://www.dribbble.com/sahazadidesigns",
-    "https://www.linkedin.com/in/sahazadidesigns",
-    "https://www.reddit.com/u/sahazadidesigns",
-    "https://www.youtube.com/@sahazadidesigns",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${siteUrl}/#website`,
+      url: siteUrl,
+      name: "Sahazadi Designs",
+      publisher: { "@id": personId },
+    },
+    {
+      "@type": "Person",
+      "@id": personId,
+      name: "Suraea Easmin Sahazadi",
+      alternateName: "sahazadidesigns",
+      jobTitle: "Brand Identity, Logo and Vector Designer",
+      url: siteUrl,
+      image: new URL(image.url, siteUrl).toString(),
+      address: { "@type": "PostalAddress", addressCountry: "BD" },
+      knowsAbout: ["Logo design", "Brand identity", "T-shirt design", "Vector illustration", "Packaging design", "Print design"],
+      sameAs: socialLinks.map((link) => link.url),
+    },
   ],
 };
 

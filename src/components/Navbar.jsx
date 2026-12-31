@@ -9,7 +9,7 @@ const links = [
   ["About", "/about"],
 
   ["Mockups", "/mocup"],
-  ["Video", "/video"],
+  ["Videos", "/video"],
 
   ["Contact", "/contact"],
 ];

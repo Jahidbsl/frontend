@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useState } from "react";
 
 const PHONE = "8801755796021";
@@ -43,9 +44,20 @@ export default function Contact() {
         </div>
 
         <p className="mt-6">
-          WhatsApp: +880 1755-796021
+          WhatsApp:{" "}
+          <a href="https://wa.me/8801755796021" target="_blank" rel="noopener noreferrer" className="underline">
+            +880 1755-796021
+          </a>
           <br />
-          Email: <span className="break-all">{EMAIL}</span>
+          Email:{" "}
+          <a href={`mailto:${EMAIL}`} className="break-all underline">
+            {EMAIL}
+          </a>
+          <br />
+          Fiverr:{" "}
+          <a href="https://www.fiverr.com/kaziaklima" target="_blank" rel="noopener noreferrer" className="break-all underline">
+            fiverr.com/kaziaklima
+          </a>
         </p>
       </div>
 
