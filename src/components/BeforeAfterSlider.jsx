@@ -8,7 +8,7 @@ const slides = [
   ["Coffee logo", "coffee-before.png", "coffee-after.png"],
   ["Dog", "dog-before.png", "dog-after.png"],
   ["T-shirt design", "tshirt-before.jpeg", "tshirt-after.png"],
-  ["Panda", "panda-before.png", "panda-after.png"],
+  ["Octopus", "OctopusBefore.jpg", "OctopusAfter.jpg"],
 ];
 
 export default function BeforeAfterSlider() {
