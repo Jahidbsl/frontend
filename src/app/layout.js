@@ -5,6 +5,7 @@ import Footer from "@/components/Footer";
 import Banner from "@/components/Banner";
 import ScrollLine from "@/components/ScrollLine";
 import { socialLinks } from "./social-links";
+import { GoogleAnalytics } from '@next/third-parties/google';
 
 const title = "Graphic Designer in Bangladesh | Logo & Branding - Sahazadi";
 const description =
@@ -140,6 +141,7 @@ const schema = {
 };
 
 export default function RootLayout({ children }) {
+  const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
   return (
     <html lang="en" className="dark" suppressHydrationWarning>
       <body className="flex min-h-screen flex-col">
@@ -149,6 +151,7 @@ export default function RootLayout({ children }) {
             <Banner />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
             {children}
+            {gaId && <GoogleAnalytics gaId={gaId} />}
           </ScrollLine>
         </div>
         <Footer />
