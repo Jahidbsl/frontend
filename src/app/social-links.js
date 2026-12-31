@@ -1,8 +1,8 @@
 export { siteUrl as SITE_URL } from "./site";
 
 export const socialLinks = [
-  { name: "Behance", url: "https://www.behance.net/suraeasahazad" },
   { name: "Fiverr", url: "https://www.fiverr.com/kaziaklima" },
+  { name: "Behance", url: "https://www.behance.net/suraeasahazad" },
   { name: "Instagram", url: "https://www.instagram.com/sahazadidesigns" },
   { name: "Facebook", url: "https://www.facebook.com/sahazadi.graphicdesigner" },
   { name: "Pinterest", url: "https://www.pinterest.com/sahazadidesigns" },
